@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prakhar Agarwal — Geophysicist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Code+Pro:wght@400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --stone: #2c2416; --earth: #5c4a2a; --sand: #c9a96e; --pale: #f5f0e8;
+  --moss: #3d5a3e; --accent: #d4915a; --deep: #1a1208; --mid: #7a6245; --light: #ede8de;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Lato', sans-serif; background: var(--pale); color: var(--stone); line-height: 1.7; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(44,36,22,0.97); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 60px;
+  border-bottom: 1px solid rgba(201,169,110,0.2);
+}
+.nav-logo { font-family: 'Playfair Display', serif; color: var(--sand); font-size: 1.15rem; cursor: pointer; }
+.nav-links { display: flex; gap: 1.8rem; align-items: center; }
+.nav-links a { color: rgba(245,240,232,0.7); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; cursor: pointer; }
+.nav-links a:hover { color: var(--sand); }
+.nav-admin { background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.25); color: var(--sand); padding: 0.28rem 0.85rem; border-radius: 2px; font-family: 'Source Code Pro', monospace; font-size: 0.68rem; letter-spacing: 0.1em; cursor: pointer; transition: background 0.2s; }
+.nav-admin:hover { background: rgba(201,169,110,0.2); }
+
+.page { display: none; }
+.page.active { display: block; }
+
+.hero { min-height: 100vh; background: var(--stone); position: relative; display: flex; align-items: center; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; opacity: 0.18; width: 100%; height: 100%; }
+.hero-content { position: relative; z-index: 2; padding: 0 4rem; max-width: 900px; }
+.hero-eyebrow { font-family: 'Source Code Pro', monospace; color: var(--sand); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+.hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 6vw, 5rem); color: var(--pale); line-height: 1.1; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
+.hero-title span { color: var(--sand); }
+.hero-desc { color: rgba(245,240,232,0.65); font-size: 1.05rem; font-weight: 300; max-width: 520px; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 3rem; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
+.tag { background: rgba(201,169,110,0.12); border: 1px solid rgba(201,169,110,0.3); color: var(--sand); padding: 0.3rem 0.9rem; border-radius: 2px; font-size: 0.75rem; letter-spacing: 0.08em; font-family: 'Source Code Pro', monospace; }
+.hero-cta { display: flex; gap: 1rem; opacity: 0; animation: fadeUp 0.8s 1s forwards; }
+.btn-primary { background: var(--accent); color: var(--deep); padding: 0.75rem 1.8rem; border: none; border-radius: 2px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background 0.2s, transform 0.15s; display: inline-block; }
+.btn-primary:hover { background: var(--sand); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--pale); padding: 0.75rem 1.8rem; border: 1px solid rgba(245,240,232,0.3); border-radius: 2px; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: border-color 0.2s, color 0.2s; display: inline-block; }
+.btn-outline:hover { border-color: var(--sand); color: var(--sand); }
+.seismic-line { position: absolute; bottom: 60px; left: 0; right: 0; opacity: 0.35; }
+.wave-path { stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: wave 3s 0.5s ease-out forwards; }
+
+section { padding: 6rem 4rem; }
+.section-label { font-family: 'Source Code Pro', monospace; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--stone); margin-bottom: 3rem; position: relative; display: inline-block; }
+.section-title::after { content: ''; position: absolute; bottom: -10px; left: 0; width: 48px; height: 2px; background: var(--accent); }
+
+.about-section { background: var(--pale); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; max-width: 1000px; }
+.about-text p { color: var(--mid); font-size: 1rem; margin-bottom: 1.2rem; font-weight: 300; }
+.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.stat-card { background: var(--stone); padding: 1.5rem; border-radius: 2px; position: relative; overflow: hidden; }
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--accent); }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--sand); line-height: 1; margin-bottom: 0.3rem; }
+.stat-lbl { font-size: 0.72rem; color: rgba(245,240,232,0.55); letter-spacing: 0.08em; text-transform: uppercase; font-family: 'Source Code Pro', monospace; }
+.edu-card { background: #fff; border: 1px solid rgba(92,74,42,0.12); border-radius: 2px; padding: 1.5rem; margin-top: 2rem; border-left: 3px solid var(--moss); }
+.edu-degree { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--stone); margin-bottom: 0.25rem; }
+.edu-meta { font-size: 0.8rem; color: var(--mid); font-family: 'Source Code Pro', monospace; }
+
+.experience-section { background: var(--light); }
+.timeline { max-width: 700px; position: relative; padding-left: 2rem; }
+.timeline::before { content: ''; position: absolute; left: 0; top: 6px; width: 1px; height: calc(100% - 12px); background: linear-gradient(to bottom, var(--accent), transparent); }
+.timeline-item { position: relative; margin-bottom: 3rem; }
+.timeline-item::before { content: ''; position: absolute; left: -2.4rem; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--light); }
+.tl-period { font-family: 'Source Code Pro', monospace; font-size: 0.72rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+.tl-role { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--stone); margin-bottom: 0.2rem; }
+.tl-company { font-size: 0.85rem; color: var(--moss); font-weight: 700; margin-bottom: 0.8rem; }
+.tl-desc { font-size: 0.92rem; color: var(--mid); font-weight: 300; line-height: 1.8; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.chip { background: rgba(61,90,62,0.1); color: var(--moss); border: 1px solid rgba(61,90,62,0.25); padding: 0.2rem 0.7rem; border-radius: 2px; font-size: 0.72rem; font-family: 'Source Code Pro', monospace; }
+
+.projects-section { background: var(--stone); }
+.projects-section .section-title { color: var(--pale); }
+.projects-section .section-label { color: var(--sand); }
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1000px; }
+.project-card { background: rgba(245,240,232,0.05); border: 1px solid rgba(201,169,110,0.15); border-radius: 2px; padding: 1.75rem; cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.2s; text-decoration: none; display: block; }
+.project-card:hover { background: rgba(245,240,232,0.09); border-color: rgba(201,169,110,0.4); transform: translateY(-2px); }
+.project-type { font-family: 'Source Code Pro', monospace; font-size: 0.67rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+.project-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--pale); margin-bottom: 0.6rem; line-height: 1.3; }
+.project-desc { font-size: 0.85rem; color: rgba(245,240,232,0.5); font-weight: 300; line-height: 1.7; }
+.project-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(201,169,110,0.1); }
+.project-lang { font-family: 'Source Code Pro', monospace; font-size: 0.7rem; color: rgba(201,169,110,0.6); }
+.project-arrow { font-size: 0.75rem; color: var(--accent); }
+.github-cta { margin-top: 2.5rem; display: flex; align-items: center; gap: 1rem; }
+.github-btn { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--sand); color: var(--deep); padding: 0.75rem 1.6rem; border-radius: 2px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+.github-btn:hover { background: var(--accent); }
+.github-btn svg { width: 18px; height: 18px; }
+.github-handle { color: rgba(245,240,232,0.3); font-size: 0.8rem; font-family: 'Source Code Pro', monospace; }
+
+.blog-section { background: var(--pale); }
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem; max-width: 1100px; }
+.blog-card { background: #fff; border: 1px solid rgba(92,74,42,0.1); border-radius: 2px; padding: 1.75rem; cursor: pointer; transition: border-color 0.2s, transform 0.2s; display: flex; flex-direction: column; }
+.blog-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.blog-cat { font-family: 'Source Code Pro', monospace; font-size: 0.67rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.6rem; }
+.blog-cat.geo { color: var(--moss); }
+.blog-cat.ml { color: var(--accent); }
+.blog-card-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--stone); margin-bottom: 0.75rem; line-height: 1.35; }
+.blog-excerpt { font-size: 0.88rem; color: var(--mid); font-weight: 300; line-height: 1.75; flex: 1; }
+.blog-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(92,74,42,0.08); }
+.blog-date { font-family: 'Source Code Pro', monospace; font-size: 0.7rem; color: var(--mid); }
+.blog-read { font-size: 0.75rem; color: var(--accent); }
+.blog-empty { color: var(--mid); font-size: 0.95rem; font-weight: 300; font-style: italic; padding: 1rem 0; }
+
+.contact-section { background: var(--light); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 800px; align-items: start; }
+.contact-intro { font-size: 1rem; color: var(--mid); font-weight: 300; margin-bottom: 2rem; }
+.contact-item { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(92,74,42,0.1); text-decoration: none; color: var(--stone); transition: color 0.2s; }
+.contact-item:hover { color: var(--accent); }
+.contact-icon { width: 38px; height: 38px; background: var(--stone); border-radius: 2px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.contact-icon svg { width: 18px; height: 18px; }
+.contact-label { font-size: 0.7rem; font-family: 'Source Code Pro', monospace; color: var(--mid); letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 0.1rem; }
+.contact-value { font-size: 0.92rem; color: var(--stone); }
+.location-card { background: var(--stone); border-radius: 2px; padding: 2rem; }
+
+footer { background: var(--deep); padding: 2rem 4rem; display: flex; align-items: center; justify-content: space-between; }
+.footer-name { font-family: 'Playfair Display', serif; color: var(--sand); font-size: 0.95rem; }
+.footer-note { font-family: 'Source Code Pro', monospace; font-size: 0.7rem; color: rgba(245,240,232,0.3); letter-spacing: 0.08em; }
+
+.post-view { background: var(--pale); min-height: 100vh; padding-top: 60px; }
+.post-container { max-width: 720px; margin: 0 auto; padding: 4rem; }
+.post-back { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent); font-size: 0.8rem; font-family: 'Source Code Pro', monospace; letter-spacing: 0.1em; cursor: pointer; margin-bottom: 2.5rem; text-transform: uppercase; background: none; border: none; }
+.post-back:hover { color: var(--sand); }
+.post-cat-label { font-family: 'Source Code Pro', monospace; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+.post-heading { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--stone); line-height: 1.15; margin-bottom: 1.5rem; }
+.post-info { display: flex; gap: 1.5rem; align-items: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(92,74,42,0.12); }
+.post-author { font-size: 0.85rem; color: var(--mid); }
+.post-date-view { font-family: 'Source Code Pro', monospace; font-size: 0.75rem; color: var(--mid); }
+.post-body { font-size: 1.02rem; color: var(--stone); line-height: 1.9; font-weight: 300; white-space: pre-wrap; }
+
+.admin-overlay { display: none; position: fixed; inset: 0; z-index: 500; background: rgba(26,18,8,0.92); backdrop-filter: blur(6px); align-items: center; justify-content: center; }
+.admin-overlay.open { display: flex; }
+.admin-box { background: var(--pale); border-radius: 2px; width: 90%; max-width: 760px; max-height: 90vh; overflow-y: auto; padding: 2.5rem; }
+.admin-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+.admin-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--stone); }
+.admin-close { background: none; border: none; font-size: 1.5rem; color: var(--mid); cursor: pointer; padding: 0.2rem 0.5rem; line-height: 1; }
+.admin-close:hover { color: var(--stone); }
+.admin-tabs { display: flex; margin-bottom: 2rem; border-bottom: 1px solid rgba(92,74,42,0.15); }
+.admin-tab { background: none; border: none; padding: 0.6rem 1.4rem; font-size: 0.78rem; font-family: 'Source Code Pro', monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.2s, border-color 0.2s; }
+.admin-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.login-form { max-width: 380px; margin: 0 auto; }
+.login-form label { font-size: 0.78rem; font-family: 'Source Code Pro', monospace; letter-spacing: 0.1em; color: var(--mid); text-transform: uppercase; display: block; margin-bottom: 0.4rem; }
+.login-form input { width: 100%; padding: 0.75rem 1rem; border: 1px solid rgba(92,74,42,0.2); border-radius: 2px; background: #fff; font-family: 'Lato', sans-serif; font-size: 0.95rem; color: var(--stone); margin-bottom: 1.25rem; outline: none; transition: border-color 0.2s; }
+.login-form input:focus { border-color: var(--accent); }
+.login-btn { width: 100%; background: var(--stone); color: var(--sand); padding: 0.8rem; border: none; border-radius: 2px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
+.login-btn:hover { background: var(--earth); }
+.login-error { color: #c0392b; font-size: 0.82rem; margin-top: 0.5rem; font-family: 'Source Code Pro', monospace; display: none; }
+
+.write-panel { display: none; }
+.write-panel.active { display: block; }
+.form-row { margin-bottom: 1.25rem; }
+.form-row label { font-size: 0.72rem; font-family: 'Source Code Pro', monospace; letter-spacing: 0.12em; color: var(--mid); text-transform: uppercase; display: block; margin-bottom: 0.4rem; }
+.form-row input, .form-row select, .form-row textarea { width: 100%; padding: 0.7rem 1rem; border: 1px solid rgba(92,74,42,0.2); border-radius: 2px; background: #fff; font-family: 'Lato', sans-serif; font-size: 0.92rem; color: var(--stone); outline: none; transition: border-color 0.2s; }
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color: var(--accent); }
+.form-row textarea { min-height: 260px; resize: vertical; line-height: 1.7; }
+.publish-btn { background: var(--accent); color: var(--deep); padding: 0.75rem 2rem; border: none; border-radius: 2px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
+.publish-btn:hover { background: var(--sand); }
+.publish-success { color: var(--moss); font-size: 0.85rem; font-family: 'Source Code Pro', monospace; margin-top: 0.75rem; display: none; }
+
+.manage-panel { display: none; }
+.manage-panel.active { display: block; }
+.manage-post { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid rgba(92,74,42,0.1); }
+.manage-post-title { font-family: 'Playfair Display', serif; font-size: 0.98rem; color: var(--stone); }
+.manage-post-date { font-family: 'Source Code Pro', monospace; font-size: 0.7rem; color: var(--mid); margin-top: 0.15rem; }
+.delete-btn { background: none; border: 1px solid rgba(192,57,43,0.25); color: #c0392b; padding: 0.3rem 0.75rem; border-radius: 2px; font-size: 0.72rem; font-family: 'Source Code Pro', monospace; cursor: pointer; transition: background 0.2s; }
+.delete-btn:hover { background: rgba(192,57,43,0.08); }
+.no-posts-msg { color: var(--mid); font-style: italic; font-size: 0.9rem; padding: 1rem 0; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes wave { 0% { stroke-dashoffset: 2000; } 100% { stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="goHome()">P.Agarwal</div>
+  <div class="nav-links">
+    <a onclick="goHome();navTo('#about')">About</a>
+    <a onclick="goHome();navTo('#experience')">Experience</a>
+    <a onclick="goHome();navTo('#projects')">Projects</a>
+    <a onclick="goHome();navTo('#blog')">Blog</a>
+    <a onclick="goHome();navTo('#contact')">Contact</a>
+    <span class="nav-admin" onclick="openAdmin()">&#9998; Admin</span>
+  </div>
+</nav>
+
+<!-- MAIN PAGE -->
+<div id="mainPage" class="page active">
+
+  <section class="hero" id="home">
+    <svg class="hero-bg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#c9a96e" stroke-width="0.6" fill="none">
+        <path d="M0,180 Q200,160 400,185 T800,175 T1200,182"/>
+        <path d="M0,240 Q300,220 600,245 T1200,235"/>
+        <path d="M0,300 Q150,285 400,308 T900,295 T1200,302"/>
+        <path d="M0,360 Q250,345 500,368 T1000,355 T1200,362"/>
+        <path d="M0,420 Q200,408 450,425 T850,415 T1200,422"/>
+      </g>
+      <g fill="#c9a96e" opacity="0.4">
+        <circle cx="100" cy="100" r="1.5"/><circle cx="300" cy="80" r="1"/>
+        <circle cx="500" cy="120" r="1.5"/><circle cx="900" cy="110" r="1.5"/>
+      </g>
+      <g stroke="#c9a96e" stroke-width="0.5" fill="none" opacity="0.3">
+        <circle cx="950" cy="250" r="80"/><circle cx="950" cy="250" r="130"/><circle cx="950" cy="250" r="180"/>
+      </g>
+    </svg>
+    <div class="hero-content">
+      <p class="hero-eyebrow">// geophysicist &amp; ml enthusiast</p>
+      <h1 class="hero-title">Prakhar<br><span>Agarwal</span></h1>
+      <p class="hero-desc">Decoding the Earth, one seismic wave at a time. Bridging subsurface science with the intelligence of modern ML.</p>
+      <div class="hero-tags">
+        <span class="tag">seismic interpretation</span>
+        <span class="tag">well logging</span>
+        <span class="tag">ONGC</span>
+        <span class="tag">machine learning</span>
+        <span class="tag">python</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn-primary" onclick="navTo('#projects')">View Projects</a>
+        <a class="btn-outline" onclick="navTo('#contact')">Get in Touch</a>
+      </div>
+    </div>
+    <svg class="seismic-line" viewBox="0 0 1200 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path class="wave-path" d="M0,40 L60,40 L80,20 L100,60 L115,15 L130,65 L145,25 L160,55 L175,38 L200,40 L240,40 L260,30 L275,50 L285,22 L298,58 L310,35 L322,45 L335,40 L380,40 L400,28 L415,52 L425,18 L438,62 L450,32 L462,48 L475,40 L520,40 L540,35 L552,45 L563,25 L576,55 L588,38 L600,42 L612,40 L660,40 L680,22 L695,58 L708,15 L722,65 L736,28 L750,52 L762,40 L800,40 L820,30 L835,50 L848,20 L862,60 L875,35 L888,45 L900,40 L950,40 L968,28 L980,52 L992,18 L1005,62 L1018,35 L1030,45 L1042,40 L1100,40 L1120,32 L1135,48 L1148,25 L1160,55 L1172,38 L1185,42 L1200,40"
+        stroke="#c9a96e" stroke-width="1.5" fill="none"/>
+    </svg>
+  </section>
+
+  <section class="about-section" id="about">
+    <p class="section-label">// who I am</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I am a geophysicist with 3 years of hands-on experience in India's upstream oil and gas sector, currently contributing to exploration and development at <strong>ONGC</strong> — one of the largest energy companies in Asia.</p>
+        <p>My core work revolves around seismic data interpretation, subsurface modelling, and well-log analysis. I am equally drawn to the growing intersection of geoscience and artificial intelligence — actively applying machine learning to geophysical problems.</p>
+        <p>I believe the future of geophysics lies at the boundary between deep domain knowledge and intelligent computation.</p>
+        <div class="edu-card">
+          <div class="edu-degree">M.Tech / M.Sc — Geophysics</div>
+          <div class="edu-meta">// applied geophysics &middot; [your university]</div>
+        </div>
+      </div>
+      <div>
+        <div class="about-stats">
+          <div class="stat-card"><div class="stat-num">3+</div><div class="stat-lbl">years at ONGC</div></div>
+          <div class="stat-card"><div class="stat-num">ML</div><div class="stat-lbl">enthusiast</div></div>
+          <div class="stat-card"><div class="stat-num">O&amp;G</div><div class="stat-lbl">oil &amp; gas sector</div></div>
+          <div class="stat-card"><div class="stat-num">&#9954;</div><div class="stat-lbl">subsurface science</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="experience-section" id="experience">
+    <p class="section-label">// career</p>
+    <h2 class="section-title">Work &amp; Experience</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-period">2022 — Present</div>
+        <div class="tl-role">Geophysicist</div>
+        <div class="tl-company">Oil and Natural Gas Corporation (ONGC)</div>
+        <div class="tl-desc">Seismic data interpretation, subsurface mapping, and integrated geophysical studies supporting exploration and field development. Working across multiple basins with multidisciplinary teams of geologists and reservoir engineers.</div>
+        <div class="chips">
+          <span class="chip">seismic interpretation</span><span class="chip">well log analysis</span>
+          <span class="chip">subsurface modelling</span><span class="chip">Petrel</span><span class="chip">Kingdom</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-period">Academic</div>
+        <div class="tl-role">M.Tech / M.Sc in Geophysics</div>
+        <div class="tl-company">Applied Geophysics &middot; [your university]</div>
+        <div class="tl-desc">Graduate studies covering seismology, potential field methods, electromagnetic methods, and computational geophysics. Thesis work in [your thesis area].</div>
+        <div class="chips">
+          <span class="chip">seismology</span><span class="chip">gravity &amp; magnetics</span>
+          <span class="chip">GPR</span><span class="chip">Python</span><span class="chip">MATLAB</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-period">Interest Area</div>
+        <div class="tl-role">ML / AI in Geoscience</div>
+        <div class="tl-company">Self-directed &middot; GitHub Projects</div>
+        <div class="tl-desc">Exploring machine learning for geophysical interpretation — seismic facies classification, well-log prediction, and anomaly detection. Building open-source tools and sharing work on GitHub.</div>
+        <div class="chips">
+          <span class="chip">scikit-learn</span><span class="chip">tensorflow</span>
+          <span class="chip">numpy</span><span class="chip">pandas</span><span class="chip">obspy</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects-section" id="projects">
+    <p class="section-label">// work &amp; code</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+      <a class="project-card" href="https://github.com/prakhara238" target="_blank">
+        <div class="project-type">geophysics</div>
+        <div class="project-name">Seismic Facies Classification</div>
+        <div class="project-desc">ML-based classification of seismic facies using convolutional neural networks trained on labelled seismic volumes.</div>
+        <div class="project-footer"><span class="project-lang">Python &middot; TensorFlow</span><span class="project-arrow">View &rarr;</span></div>
+      </a>
+      <a class="project-card" href="https://github.com/prakhara238" target="_blank">
+        <div class="project-type">machine learning</div>
+        <div class="project-name">Well Log Prediction</div>
+        <div class="project-desc">Predicting missing well-log curves using gradient boosting and feature engineering from correlated log signatures.</div>
+        <div class="project-footer"><span class="project-lang">Python &middot; XGBoost</span><span class="project-arrow">View &rarr;</span></div>
+      </a>
+      <a class="project-card" href="https://github.com/prakhara238" target="_blank">
+        <div class="project-type">open source</div>
+        <div class="project-name">Subsurface Visualisation Tools</div>
+        <div class="project-desc">Lightweight Python utilities for visualising seismic sections, well tops, and formation picks in exploration workflows.</div>
+        <div class="project-footer"><span class="project-lang">Python &middot; Matplotlib</span><span class="project-arrow">View &rarr;</span></div>
+      </a>
+    </div>
+    <div class="github-cta">
+      <a class="github-btn" href="https://github.com/prakhara238" target="_blank">
+        <svg viewBox="0 0 24 24" fill="#2c2416" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        All Projects on GitHub
+      </a>
+      <span class="github-handle">github.com/prakhara238</span>
+    </div>
+  </section>
+
+  <section class="blog-section" id="blog">
+    <p class="section-label">// thoughts &amp; articles</p>
+    <h2 class="section-title">Blog</h2>
+    <div class="blog-grid" id="blogGrid">
+      <p class="blog-empty">No posts yet — write your first one from the Admin panel.</p>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <p class="section-label">// reach out</p>
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-intro">Open to collaborations in geophysics research, ML applications in geoscience, or just a good conversation about the subsurface world.</p>
+        <a class="contact-item" href="https://github.com/prakhara238" target="_blank">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="#c9a96e" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></div>
+          <div><span class="contact-label">GitHub</span><span class="contact-value">github.com/prakhara238</span></div>
+        </a>
+        <a class="contact-item" href="mailto:your.email@example.com">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><span class="contact-label">Email</span><span class="contact-value">your.email@example.com</span></div>
+        </a>
+        <a class="contact-item" href="https://linkedin.com/in/prakhar-agarwal" target="_blank">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="#c9a96e" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          <div><span class="contact-label">LinkedIn</span><span class="contact-value">linkedin.com/in/prakhar-agarwal</span></div>
+        </a>
+      </div>
+      <div>
+        <div class="location-card">
+          <p style="font-family:'Source Code Pro',monospace;font-size:0.72rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;">// location</p>
+          <p style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--pale);margin-bottom:0.4rem;">India</p>
+          <p style="font-size:0.85rem;color:rgba(245,240,232,0.55);font-weight:300;margin-bottom:1.5rem;">Working across ONGC's operational basins</p>
+          <p style="font-family:'Source Code Pro',monospace;font-size:0.72rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;">// availability</p>
+          <p style="font-size:0.85rem;color:rgba(245,240,232,0.6);font-weight:300;">Open to research collaborations, geoscience + ML projects, and knowledge exchange.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-name">Prakhar Agarwal</div>
+    <div class="footer-note">geophysicist &middot; ml enthusiast &middot; ONGC</div>
+  </footer>
+</div>
+
+<!-- POST VIEW -->
+<div id="postPage" class="page post-view">
+  <div class="post-container">
+    <button class="post-back" onclick="closePost()">&#8592; Back to Blog</button>
+    <p class="post-cat-label" id="postCat"></p>
+    <h1 class="post-heading" id="postTitle"></h1>
+    <div class="post-info">
+      <span class="post-author">Prakhar Agarwal</span>
+      <span class="post-date-view" id="postDate"></span>
+    </div>
+    <div class="post-body" id="postBody"></div>
+  </div>
+</div>
+
+<!-- ADMIN OVERLAY -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-box">
+    <div class="admin-header">
+      <h2 class="admin-title">Admin Panel</h2>
+      <button class="admin-close" onclick="closeAdmin()">&#215;</button>
+    </div>
+
+    <div id="loginSection">
+      <div class="login-form">
+        <label>Password</label>
+        <input type="password" id="adminPassword" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')doLogin()">
+        <button class="login-btn" onclick="doLogin()">Sign In</button>
+        <p class="login-error" id="loginError">Incorrect password. Try again.</p>
+        <p style="font-size:0.74rem;color:var(--mid);margin-top:1.2rem;font-family:'Source Code Pro',monospace;line-height:1.6;">
+          Default password: <strong>geophysics2024</strong><br>
+          To change it, open index.html in a text editor and search for <strong>ADMIN_PASSWORD</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div id="dashSection" style="display:none;">
+      <div class="admin-tabs">
+        <button class="admin-tab active" id="tabWrite" onclick="switchTab('write')">Write Post</button>
+        <button class="admin-tab" id="tabManage" onclick="switchTab('manage')">Manage Posts</button>
+      </div>
+
+      <div class="write-panel active" id="writePanel">
+        <div class="form-row">
+          <label>Post Title</label>
+          <input type="text" id="postTitleInput" placeholder="e.g. How seismic waves reveal hidden geology">
+        </div>
+        <div class="form-row">
+          <label>Category</label>
+          <select id="postCatInput">
+            <option value="geo">Geophysics</option>
+            <option value="ml">ML / AI</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Excerpt (shown on the blog card — 1-2 sentences)</label>
+          <input type="text" id="postExcerptInput" placeholder="A brief summary readers see before clicking...">
+        </div>
+        <div class="form-row">
+          <label>Article Content</label>
+          <textarea id="postContentInput" placeholder="Write your full article here...&#10;&#10;Use blank lines to separate paragraphs. No special formatting needed."></textarea>
+        </div>
+        <button class="publish-btn" onclick="publishPost()">Publish Post</button>
+        <p class="publish-success" id="publishSuccess">&#10003; Post published successfully!</p>
+      </div>
+
+      <div class="manage-panel" id="managePanel">
+        <div id="manageList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ADMIN_PASSWORD = 'geophysics2024';
+let posts = JSON.parse(localStorage.getItem('pa_blog_posts') || '[]');
+
+function save() { localStorage.setItem('pa_blog_posts', JSON.stringify(posts)); }
+
+function renderBlog() {
+  const grid = document.getElementById('blogGrid');
+  if (!posts.length) {
+    grid.innerHTML = '<p class="blog-empty">No posts yet — write your first one from the Admin panel.</p>';
+    return;
+  }
+  grid.innerHTML = [...posts].reverse().map((p, ri) => {
+    const idx = posts.length - 1 - ri;
+    return `<div class="blog-card" onclick="openPost(${idx})">
+      <div class="blog-cat ${p.cat}">${p.cat === 'geo' ? 'Geophysics' : 'ML / AI'}</div>
+      <div class="blog-card-title">${p.title}</div>
+      <div class="blog-excerpt">${p.excerpt}</div>
+      <div class="blog-meta">
+        <span class="blog-date">${p.date}</span>
+        <span class="blog-read">Read &rarr;</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openPost(i) {
+  const p = posts[i];
+  document.getElementById('postCat').textContent = p.cat === 'geo' ? 'Geophysics' : 'ML / AI';
+  document.getElementById('postTitle').textContent = p.title;
+  document.getElementById('postDate').textContent = p.date;
+  document.getElementById('postBody').textContent = p.content;
+  document.getElementById('mainPage').classList.remove('active');
+  document.getElementById('postPage').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function closePost() {
+  document.getElementById('postPage').classList.remove('active');
+  document.getElementById('mainPage').classList.add('active');
+  setTimeout(() => { document.getElementById('blog').scrollIntoView({ behavior: 'smooth' }); }, 50);
+}
+
+function goHome() {
+  document.getElementById('mainPage').classList.add('active');
+  document.getElementById('postPage').classList.remove('active');
+}
+
+function navTo(id) {
+  setTimeout(() => { document.querySelector(id).scrollIntoView({ behavior: 'smooth' }); }, 60);
+}
+
+function openAdmin() { document.getElementById('adminOverlay').classList.add('open'); }
+function closeAdmin() { document.getElementById('adminOverlay').classList.remove('open'); }
+
+function doLogin() {
+  if (document.getElementById('adminPassword').value === ADMIN_PASSWORD) {
+    document.getElementById('loginSection').style.display = 'none';
+    document.getElementById('dashSection').style.display = 'block';
+    renderManage();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+  }
+}
+
+function switchTab(tab) {
+  document.getElementById('tabWrite').classList.toggle('active', tab === 'write');
+  document.getElementById('tabManage').classList.toggle('active', tab === 'manage');
+  document.getElementById('writePanel').classList.toggle('active', tab === 'write');
+  document.getElementById('managePanel').classList.toggle('active', tab === 'manage');
+  if (tab === 'manage') renderManage();
+}
+
+function publishPost() {
+  const title = document.getElementById('postTitleInput').value.trim();
+  const cat = document.getElementById('postCatInput').value;
+  const excerpt = document.getElementById('postExcerptInput').value.trim();
+  const content = document.getElementById('postContentInput').value.trim();
+  if (!title || !content) { alert('Please fill in at least a title and content.'); return; }
+  const date = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  posts.push({ title, cat, excerpt: excerpt || content.substring(0, 130) + '...', content, date });
+  save(); renderBlog();
+  document.getElementById('postTitleInput').value = '';
+  document.getElementById('postExcerptInput').value = '';
+  document.getElementById('postContentInput').value = '';
+  const msg = document.getElementById('publishSuccess');
+  msg.style.display = 'block';
+  setTimeout(() => msg.style.display = 'none', 3000);
+}
+
+function renderManage() {
+  const list = document.getElementById('manageList');
+  if (!posts.length) { list.innerHTML = '<p class="no-posts-msg">No posts yet.</p>'; return; }
+  list.innerHTML = [...posts].reverse().map((p, ri) => {
+    const idx = posts.length - 1 - ri;
+    return `<div class="manage-post">
+      <div>
+        <div class="manage-post-title">${p.title}</div>
+        <div class="manage-post-date">${p.date} &middot; ${p.cat === 'geo' ? 'Geophysics' : 'ML / AI'}</div>
+      </div>
+      <button class="delete-btn" onclick="deletePost(${idx})">Delete</button>
+    </div>`;
+  }).join('');
+}
+
+function deletePost(i) {
+  if (!confirm('Delete this post? This cannot be undone.')) return;
+  posts.splice(i, 1);
+  save(); renderBlog(); renderManage();
+}
+
+document.getElementById('adminOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeAdmin();
+});
+
+renderBlog();
+</script>
+</body>
+</html>
